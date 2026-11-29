@@ -24,6 +24,8 @@ import {
 } from "@/lib/game-variants";
 import { moveLabel, type PgnGame, type PgnNode } from "@/lib/pgn";
 
+let activeStudy: string | null = null;
+
 function EvalGraph({ evals, ply }: { evals: number[]; ply: number }) {
   if (!evals.length) return null;
   const w = 300,
@@ -71,17 +73,19 @@ export function PgnStudyViewer({
   game,
   intro,
   studyId,
+  initialNodeId = 0,
 }: {
   game: PgnGame;
   intro?: string | undefined;
   studyId?: string | undefined;
+  initialNodeId?: number;
 }) {
   const scopeKey = useMemo(
     () => (studyId ? `study-marks:${studyId}` : defaultStudyKey(game)),
     [studyId, game],
   );
 
-  const [cur, setCur] = useState(0);
+  const [cur, setCur] = useState(initialNodeId);
   const [flipped, setFlipped] = useState(false);
   const [toolMode, setToolMode] = useState<BoardToolMode>("arrow");
   const [markColor, setMarkColor] = useState<BoardMarkColor>("G");
@@ -89,8 +93,13 @@ export function PgnStudyViewer({
   const [pendingSync, setPendingSync] = useState(false);
 
   useEffect(() => {
-    setCur(0);
-  }, [game]);
+    setCur(initialNodeId);
+  }, [game, initialNodeId]);
+
+  useEffect(() => {
+    if (activeStudy === null) activeStudy = scopeKey;
+    return () => { if (activeStudy === scopeKey) activeStudy = null; };
+  }, [scopeKey]);
 
   useEffect(() => {
     let cancelled = false;
@@ -156,10 +165,11 @@ export function PgnStudyViewer({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (activeStudy !== scopeKey) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (e.key === "ArrowRight") go(node.children[0]);
-      if (e.key === "ArrowLeft") go(node.parent ?? undefined);
+      if (e.key === "ArrowRight") { e.preventDefault(); go(node.children[0]); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(node.parent ?? undefined); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -313,7 +323,7 @@ export function PgnStudyViewer({
   const main = nodes[0]!.children[0];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,500px)_1fr]">
+    <div onMouseEnter={() => { activeStudy = scopeKey; }} onFocusCapture={() => { activeStudy = scopeKey; }} className="grid gap-6 lg:grid-cols-[minmax(0,500px)_1fr]">
       <div className="space-y-3">
         <InteractiveBoard
           fen={node.fen}

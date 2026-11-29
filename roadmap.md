@@ -1,0 +1,6 @@
+# Variante Abierta
+- [x] Crear ficha y acceso desde Apertura Española.
+- [x] Integrar tres vídeos y configurar descarga sin conexión al instalarse el servicio de la web publicada.
+- [x] Incorporar estudio PGN y seis ejercicios desde sus diagramas.
+- [x] Añadir dos partidas famosas de la Variante Abierta ganadas por las blancas, con su ECO real.
+- [x] Verificar navegación, ejercicios y reproducción en ordenador y móvil; el servicio sin conexión no se activa en la vista previa.

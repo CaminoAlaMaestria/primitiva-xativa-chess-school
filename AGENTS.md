@@ -34,3 +34,8 @@ use the editor.
 - Imported sheets are kept byte-for-byte from their source projects (src/components/karpov, src/lesson); only route wiring and the floating "Panel" back link are added.
 - Section pages export their `fichas` array so a test can assert a sheet is unlocked and points at its route, without rendering the app shell.
 - Offline support uses vite-plugin-pwa (generateSW, output to dist/client) registered only via src/lib/register-sw.ts, which refuses dev/preview hosts; keeps Lovable previews free of stale caches.
+- Uploaded PGNs remain raw source files; exercise positions select a node by ply and SAN, including variation branches, to reproduce the supplied diagram exactly.
+- StudyExerciseBoard validates the diagram's next PGN move before mounting the full study viewer; this prevents notation and analysis from revealing the answer prematurely.
+- The study viewer accepts an initial node ID, defaulting to the root, so solved exercises open at their continuation without changing other lessons.
+- Keyboard navigation targets the study most recently hovered or focused, so multiple study boards on a lesson do not advance together.
+- Opening-study video pointers are included in the worker precache and media caching supports ranges, so complete videos download at worker installation rather than depending on partial playback.

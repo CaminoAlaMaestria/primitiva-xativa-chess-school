@@ -1,0 +1,14 @@
+﻿[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "6) Variante Abierta"]
+[Black "6.d4 Ae7 #3"]
+[Result "*"]
+[Annotator "purif"]
+[ECO "C84"]
+[PlyCount "35"]
+[GameId "2381932498818970"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 {La variante abierta ha ganado, merecidamente, popularidad en los últimos años. Varios jugadores jóvenes de élite han probado la línea destacando los esfuerzos de Vidit, Abdusattorov y David Antón.} 6. d4 Be7 {Una jugada prácticamente desconocida hace 3 años pero algunas partidas de Magnus y Caruana StartBracketcasi nada!EndBracket hicieron que tengamos que analizarla.} 7. Re1 b5 8. Rxe4 d5 {Si 8...bxa4 9.d5 es muy fuerte.} 9. Nxe5 Nxe5 {Si 9...dxe4 10.Nxc6 seguido de tomar en e7 es muy ventajoso para nosotros.} 10. Rxe5 bxa4 11. Qe2 {Dando prioridad a evitar el enroque negro antes que al desarrollo del flanco de dama.} c6 {Aunque sobreprotege el peón de d5 ¡no es el mayor argumento de esta jugada! Las negras quieren defender e7 por la séptima.} 12. Nc3 Ra7 13. Bf4 O-O 14. Re1 {Las columnas abiertas están para dominarlas con las piezas pesadas.} Be6 15. Nxa4 {Capturamos el peón a la vez que buscamos la casilla c5.} Bf6 16. Rxe6 {Buena entrega.} fxe6 17. Nc5 {Aguantamos d4 con c3 y las casillas negras la vamos a aprovechar muy bien. El peón de e6 va a sufrir e igual a6 y c6 son débiles.} Re8 18. Qd2 *
+

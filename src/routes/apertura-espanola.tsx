@@ -4,6 +4,7 @@ import { SectionPage, type Ficha } from "@/components/aula/Section";
 
 export const FICHAS: Ficha[] = [
   { title: "Variante Arcángel", subtitle: "Estudio interactivo · C78 · 3 partidas y 8 ejercicios", to: "/arcangel" },
+  { title: "Variante Abierta", subtitle: "Estudio interactivo · 3 vídeos y 6 ejercicios", to: "/espanola-abierta" },
 ];
 
 export const Route = createFileRoute("/apertura-espanola")({

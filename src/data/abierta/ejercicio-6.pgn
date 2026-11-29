@@ -1,0 +1,14 @@
+﻿[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "6) Variante Abierta"]
+[Black "6.d4 b5 #1"]
+[Result "*"]
+[Annotator "purif"]
+[ECO "C80"]
+[PlyCount "43"]
+[GameId "2381934626154829"]
+
+{[%evp 0,43,19,28,14,101,21,20,39,47,28,25,29,34,19,31,38,38,37,7,15,11,-122,25,9,11,46,19,4,46,26,20,36,21,41,21,70,-1,85,25,-72,29,37,42,54,29]} 1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 {La variante abierta ha ganado, merecidamente, popularidad en los últimos años. Varios jugadores jóvenes de élite han probado la línea destacando los esfuerzos de Vidit, Abdusattorov y David Antón.} 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. Be3 {Esta línea no es de las principales, de hecho es la cuarta opción más usada por las blancas, pero me parece una buena idea contra la siempre difícil variante abierta.} Bc5 10. Bxc5 {10.Qe2 es más normal pero me gusta esta opción más directa.} Nxc5 11. Nc3 Nxb3 {Seguramente muchos rivales opten por esta jugada ya que el negro le tiene mucha rabia al alfil 'español'.} 12. axb3 Nb4 {Para luchar rápidamente por la casilla d4 con c5.} 13. Nd4 {Nos dejamos hacer c5 pero a cambio provocaremos graves debilidades en el flanco de rey.} c5 14. Nxe6 fxe6 15. Qh5+ g6 16. Qg4 {Con esta jugada ganaremos un peón pero hay que reconocer que las negras encontrarán cierta compensación.} O-O (16... Qc8 17. Nxb5 axb5 18. Rxa8 Qxa8 19. Qxe6+ Kf8 20. Qf6+ Kg8 21. c3 $18) 17. Qxe6+ Kh8 18. Qg4 Rf5 {Yendo directamente a recuperar el peón.} 19. Ne2 {19.Qe2 es posible pero permitiría 19...d4 y d3 que está muy cerca de igualar. Esta opción da mejores opciones prácticas.} Rxe5 20. c3 Nd3 21. Qf3 c4 22. Nd4 {Ambos tenemos buenos caballos pero nosotros jugamos con las bazas de una mejor coordinación con la torre de a1 y la dama.} *
+

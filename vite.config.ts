@@ -12,6 +12,9 @@ import { join } from "node:path";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import type { Plugin } from "vite";
 import { generateSW } from "workbox-build";
+import video19 from './src/assets/espanola-abierta-19.mp4.asset.json';
+import video20 from './src/assets/espanola-abierta-20.mp4.asset.json';
+import video21 from './src/assets/espanola-abierta-21.mp4.asset.json';
 
 const GLOB_PATTERNS = ["**/*.{js,css,svg,png,jpg,jpeg,webp,woff2,wasm,json,webmanifest,mp3,m4a}"];
 
@@ -46,10 +49,11 @@ function offlineServiceWorkerPlugin(): Plugin {
             clientsClaim: true,
             cleanupOutdatedCaches: true,
             navigateFallback: null,
+            additionalManifestEntries: [video19, video20, video21].map(asset => ({ url: asset.url, revision: asset.asset_id })),
             runtimeCaching: [
               {
                 urlPattern: ({ url, sameOrigin }) =>
-                  sameOrigin && /\.(mp3|m4a)$/i.test(url.pathname),
+                  sameOrigin && /\.(mp3|m4a|mp4)$/i.test(url.pathname),
                 handler: "CacheFirst",
                 options: {
                   cacheName: "audio",

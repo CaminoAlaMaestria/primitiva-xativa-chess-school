@@ -1,0 +1,13 @@
+﻿[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "6) Variante Abierta"]
+[Black "6.d4 exd4 #1"]
+[Result "*"]
+[ECO "C80"]
+[PlyCount "35"]
+[GameId "2381936924330751"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 {La variante abierta ha ganado, merecidamente, popularidad en los últimos años. Varios jugadores jóvenes de élite han probado la línea destacando los esfuerzos de Vidit, Abdusattorov y David Antón.} 6. d4 exd4 {Es un error puesto que la idea negra no puede ser que se abra la columna e.} 7. Re1 {Las negras ya se deben empezar a arrepentir de haber comido en e4 y después en d4.} d5 8. Nxd4 Bd6 {Esta línea es bastante divertida.} 9. Nxc6 Bxh2+ {Si capturamos el alfil la partida acaba inmediatamente en tablas.} 10. Kh1 {El rey está algo intranquilo en h1 pero con juego preciso saldremos adelante.} Qh4 {Nos amenazan prácticamente todo.} 11. Rxe4+ {Ese caballo debía ser eliminado.} dxe4 12. Qd8+ {¡Única! La dama en h4 hace demasiado daño.} Qxd8 13. Nxd8+ Kxd8 14. Kxh2 {Las negras tienen torre y dos peones por dos piezas, por lo que pueden estar contentas en la asimetría material pero tienen otros problemas, especialmente en la seguridad del rey y la debilidad de su peón de e4.} Be6 15. Be3 f5 16. Nd2 {Si el negro no lo evita jugaremos Cb3 camino a c5 o d4.} b5 17. Bb3 Ke7 18. c4 {Seguido de Tc1 presionando en la columna c con ventaja. El alfil de casillas negras es especialmente fuerte ya que no tiene opositor, el control de estas casillas es fundamental en esta posición.} *
+

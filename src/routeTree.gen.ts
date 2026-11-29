@@ -14,6 +14,7 @@ import { Route as AperturaEspanolaRouteImport } from './routes/apertura-espanola
 import { Route as ArcangelRouteImport } from './routes/arcangel'
 import { Route as CampeonesRouteImport } from './routes/campeones'
 import { Route as ClasesAvanzadasRouteImport } from './routes/clases-avanzadas'
+import { Route as EspanolaAbiertaRouteImport } from './routes/espanola-abierta'
 import { Route as FuerzaDeLasPiezasRouteImport } from './routes/fuerza-de-las-piezas'
 import { Route as KarpovRouteImport } from './routes/karpov'
 import { Route as KasparovRouteImport } from './routes/kasparov'
@@ -44,6 +45,11 @@ const ClasesAvanzadasRoute = ClasesAvanzadasRouteImport.update({
   path: '/clases-avanzadas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EspanolaAbiertaRoute = EspanolaAbiertaRouteImport.update({
+  id: '/espanola-abierta',
+  path: '/espanola-abierta',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FuerzaDeLasPiezasRoute = FuerzaDeLasPiezasRouteImport.update({
   id: '/fuerza-de-las-piezas',
   path: '/fuerza-de-las-piezas',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/arcangel': typeof ArcangelRoute
   '/campeones': typeof CampeonesRoute
   '/clases-avanzadas': typeof ClasesAvanzadasRoute
+  '/espanola-abierta': typeof EspanolaAbiertaRoute
   '/fuerza-de-las-piezas': typeof FuerzaDeLasPiezasRoute
   '/karpov': typeof KarpovRoute
   '/kasparov': typeof KasparovRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/arcangel': typeof ArcangelRoute
   '/campeones': typeof CampeonesRoute
   '/clases-avanzadas': typeof ClasesAvanzadasRoute
+  '/espanola-abierta': typeof EspanolaAbiertaRoute
   '/fuerza-de-las-piezas': typeof FuerzaDeLasPiezasRoute
   '/karpov': typeof KarpovRoute
   '/kasparov': typeof KasparovRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/arcangel': typeof ArcangelRoute
   '/campeones': typeof CampeonesRoute
   '/clases-avanzadas': typeof ClasesAvanzadasRoute
+  '/espanola-abierta': typeof EspanolaAbiertaRoute
   '/fuerza-de-las-piezas': typeof FuerzaDeLasPiezasRoute
   '/karpov': typeof KarpovRoute
   '/kasparov': typeof KasparovRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/arcangel'
     | '/campeones'
     | '/clases-avanzadas'
+    | '/espanola-abierta'
     | '/fuerza-de-las-piezas'
     | '/karpov'
     | '/kasparov'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/arcangel'
     | '/campeones'
     | '/clases-avanzadas'
+    | '/espanola-abierta'
     | '/fuerza-de-las-piezas'
     | '/karpov'
     | '/kasparov'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/arcangel'
     | '/campeones'
     | '/clases-avanzadas'
+    | '/espanola-abierta'
     | '/fuerza-de-las-piezas'
     | '/karpov'
     | '/kasparov'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   ArcangelRoute: typeof ArcangelRoute
   CampeonesRoute: typeof CampeonesRoute
   ClasesAvanzadasRoute: typeof ClasesAvanzadasRoute
+  EspanolaAbiertaRoute: typeof EspanolaAbiertaRoute
   FuerzaDeLasPiezasRoute: typeof FuerzaDeLasPiezasRoute
   KarpovRoute: typeof KarpovRoute
   KasparovRoute: typeof KasparovRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClasesAvanzadasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/espanola-abierta': {
+      id: '/espanola-abierta'
+      path: '/espanola-abierta'
+      fullPath: '/espanola-abierta'
+      preLoaderRoute: typeof EspanolaAbiertaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fuerza-de-las-piezas': {
       id: '/fuerza-de-las-piezas'
       path: '/fuerza-de-las-piezas'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArcangelRoute: ArcangelRoute,
   CampeonesRoute: CampeonesRoute,
   ClasesAvanzadasRoute: ClasesAvanzadasRoute,
+  EspanolaAbiertaRoute: EspanolaAbiertaRoute,
   FuerzaDeLasPiezasRoute: FuerzaDeLasPiezasRoute,
   KarpovRoute: KarpovRoute,
   KasparovRoute: KasparovRoute,

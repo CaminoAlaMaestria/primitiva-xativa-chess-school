@@ -1,0 +1,14 @@
+﻿[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Inicio Rápido"]
+[Black "Española Abierta #1"]
+[Result "*"]
+[Annotator "purif"]
+[ECO "C84"]
+[PlyCount "29"]
+[GameId "2381925320909618"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 {La variante abierta ha ganado, merecidamente, popularidad en los últimos años. Varios jugadores jóvenes de élite han probado la línea destacando los esfuerzos de Vidit, Abdusattorov y David Antón.} 6. d4 (6. Re1 Nc5 7. Bxc6 dxc6 8. Nxe5 Be7 9. d4 Ne6 10. Be3 O-O 11. c4 f6 12. Nf3 Re8 13. Nc3) 6... Be7 {Una jugada prácticamente desconocida hace 3 años pero algunas partidas de Magnus y Caruana StartBracketcasi nada!EndBracket hicieron que tengamos que analizarla.} (6... b5 7. Bb3 d5 8. dxe5 Be6 9. Be3 {Esta línea no es de las principales, de hecho es la cuarta opción más usada por las blancas, pero me parece una buena idea contra la siempre difícil variante abierta.} Be7 10. c3 O-O 11. Nbd2 Nc5 12. Bc2 Bg4 {Amenaza Cxe5.  12...Nd7 13.Bf4 Re8 14.Nb3 Nf8 15.Qd2 Seguido de Tad1 para más tarde jugar con Cbd4.} 13. h3 Bh5 14. Bxh7+ {El golpe que refuta la idea negra.} Kh8 {14...Kxh7 15.Ng5+ Bxg5 16.Qxh5+ Bh6 17.Bxc5 Con peón de más y partida ganada.} 15. g4 Kxh7 16. gxh5 {Inicio Rápido-Española Abierta #3 Con peón de más y buenas posibilidades de ataque.}) 7. Re1 f5 (7... b5 8. Rxe4 d5 {Si 8...bxa4 9.d5 es muy fuerte.} 9. Nxe5 Nxe5 {Si 9...dxe4 10.Nxc6 seguido de tomar en e7 es muy ventajoso para nosotros.} 10. Rxe5 bxa4 11. Qe2 {Dando prioridad a evitar el enroque negro antes que al desarrollo del flanco de dama.} Be6 {Intentando taponar la columna e.} 12. f4 g6 13. Nc3 {Suficiente para obtener ventaja aunque os dejo como idea 13.f5 gxf5 14.Bf4 que también me parece muy buena opción.} a3 14. b3 Bb4 15. Na4 {Buscando c5.} O-O 16. c3 Bd6 17. Nc5 {Inicio Rápido-Española Abierta #2 Nos preocupa muy poco que las negras nos capturen la calidad. El peón de a3 va a caer y tenemos mejores piezas que el rival ¡y menos debilidades!  Importante notar que si el negro toma 17...Bxe5 sus casillas negras del flanco de rey van a ser muy débiles, agregando un problema más a su posición.}) 8. dxe5 O-O 9. Nc3 {Sacrificando la estructura por dinamismo. El caballo de e4 es demasiado fuerte.} Nxc3 10. bxc3 Kh8 {Adelantándose a los problemas en la diagonal a2-g8.} 11. c4 {Ganando espacio y abriendo la diagonal.} Na5 12. Qd3 Nxc4 {Esta es una de las ideas detrás de Rh8.} 13. Qxc4 b5 14. Bxb5 axb5 15. Qxb5 {Tenemos un sano peón de más.} *
+
