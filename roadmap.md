@@ -1,4 +1,5 @@
 # Variante Abierta
+- [x] Añadir datos ECO, jugadas clave, historia y anécdotas con el estilo de Arcángel y verificar la ficha.
 - [x] Crear ficha y acceso desde Apertura Española.
 - [x] Integrar tres vídeos y configurar descarga sin conexión al instalarse el servicio de la web publicada.
 - [x] Incorporar estudio PGN y seis ejercicios desde sus diagramas.
