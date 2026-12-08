@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronRight, Lock } from "lucide-react";
 import type { ReactNode } from "react";
 
-export type Ficha = { title: string; subtitle: string; to?: "/karpov" | "/kasparov" | "/peones-bajo-presion" | "/arcangel" | "/fuerza-de-las-piezas" | "/espanola-abierta" };
+export type Ficha = { title: string; subtitle: string; to?: "/karpov" | "/kasparov" | "/peones-bajo-presion" | "/alteracion-del-equilibrio" | "/arcangel" | "/fuerza-de-las-piezas" | "/espanola-abierta" };
 
 export function BackToPanel({ floating = false }: { floating?: boolean }) {
   return (

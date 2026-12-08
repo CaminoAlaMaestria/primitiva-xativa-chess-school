@@ -5,6 +5,7 @@ import { SectionPage, type Ficha } from "@/components/aula/Section";
 export const FICHAS: Ficha[] = [
   { title: "Nivel 1 · La fuerza de las piezas", subtitle: "Diagramas A16–A29: estructura, plan y mayoría de peones", to: "/fuerza-de-las-piezas" },
   { title: "Nivel 2 · Peones bajo presión", subtitle: "Diagramas A30–A43, tablero, variantes y Stockfish", to: "/peones-bajo-presion" },
+  { title: "Nivel 3 · Alteración del equilibrio", subtitle: "Diagramas A44–A58: equilibrio, iniciativa y errores de apertura", to: "/alteracion-del-equilibrio" },
 ];
 
 export const Route = createFileRoute("/clases-avanzadas")({

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlteracionDelEquilibrioRouteImport } from './routes/alteracion-del-equilibrio'
 import { Route as AperturaEspanolaRouteImport } from './routes/apertura-espanola'
 import { Route as ArcangelRouteImport } from './routes/arcangel'
 import { Route as CampeonesRouteImport } from './routes/campeones'
@@ -23,6 +24,11 @@ import { Route as PeonesBajoPresionRouteImport } from './routes/peones-bajo-pres
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlteracionDelEquilibrioRoute = AlteracionDelEquilibrioRouteImport.update({
+  id: '/alteracion-del-equilibrio',
+  path: '/alteracion-del-equilibrio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AperturaEspanolaRoute = AperturaEspanolaRouteImport.update({
@@ -73,6 +79,7 @@ const PeonesBajoPresionRoute = PeonesBajoPresionRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alteracion-del-equilibrio': typeof AlteracionDelEquilibrioRoute
   '/apertura-espanola': typeof AperturaEspanolaRoute
   '/arcangel': typeof ArcangelRoute
   '/campeones': typeof CampeonesRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alteracion-del-equilibrio': typeof AlteracionDelEquilibrioRoute
   '/apertura-espanola': typeof AperturaEspanolaRoute
   '/arcangel': typeof ArcangelRoute
   '/campeones': typeof CampeonesRoute
@@ -98,6 +106,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alteracion-del-equilibrio': typeof AlteracionDelEquilibrioRoute
   '/apertura-espanola': typeof AperturaEspanolaRoute
   '/arcangel': typeof ArcangelRoute
   '/campeones': typeof CampeonesRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/alteracion-del-equilibrio'
     | '/apertura-espanola'
     | '/arcangel'
     | '/campeones'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/alteracion-del-equilibrio'
     | '/apertura-espanola'
     | '/arcangel'
     | '/campeones'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/alteracion-del-equilibrio'
     | '/apertura-espanola'
     | '/arcangel'
     | '/campeones'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlteracionDelEquilibrioRoute: typeof AlteracionDelEquilibrioRoute
   AperturaEspanolaRoute: typeof AperturaEspanolaRoute
   ArcangelRoute: typeof ArcangelRoute
   CampeonesRoute: typeof CampeonesRoute
@@ -167,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alteracion-del-equilibrio': {
+      id: '/alteracion-del-equilibrio'
+      path: '/alteracion-del-equilibrio'
+      fullPath: '/alteracion-del-equilibrio'
+      preLoaderRoute: typeof AlteracionDelEquilibrioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apertura-espanola': {
@@ -237,6 +257,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlteracionDelEquilibrioRoute: AlteracionDelEquilibrioRoute,
   AperturaEspanolaRoute: AperturaEspanolaRoute,
   ArcangelRoute: ArcangelRoute,
   CampeonesRoute: CampeonesRoute,

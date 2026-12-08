@@ -1282,6 +1282,7 @@ function setSourcePage(next) {
 }
 
 function openSources() {
+  setSourcePage(sourcePage);
   $('#sourceModal').classList.add('open');
   $('#sourceModal').setAttribute('aria-hidden', 'false');
 }

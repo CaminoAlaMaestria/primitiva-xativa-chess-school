@@ -15,6 +15,10 @@ import { generateSW } from "workbox-build";
 import video19 from './src/assets/espanola-abierta-19.mp4.asset.json';
 import video20 from './src/assets/espanola-abierta-20.mp4.asset.json';
 import video21 from './src/assets/espanola-abierta-21.mp4.asset.json';
+import equilibrioPagina1 from './src/assets/equilibrio/pagina-1.jpg.asset.json';
+import equilibrioPagina2 from './src/assets/equilibrio/pagina-2.jpg.asset.json';
+import equilibrioPagina3 from './src/assets/equilibrio/pagina-3.jpg.asset.json';
+import equilibrioPagina4 from './src/assets/equilibrio/pagina-4.jpg.asset.json';
 
 const GLOB_PATTERNS = ["**/*.{js,css,svg,png,jpg,jpeg,webp,woff2,wasm,json,webmanifest,mp3,m4a}"];
 
@@ -49,7 +53,7 @@ function offlineServiceWorkerPlugin(): Plugin {
             clientsClaim: true,
             cleanupOutdatedCaches: true,
             navigateFallback: null,
-            additionalManifestEntries: [video19, video20, video21].map(asset => ({ url: asset.url, revision: asset.asset_id })),
+            additionalManifestEntries: [video19, video20, video21, equilibrioPagina1, equilibrioPagina2, equilibrioPagina3, equilibrioPagina4].map(asset => ({ url: asset.url, revision: asset.asset_id })),
             runtimeCaching: [
               {
                 urlPattern: ({ url, sameOrigin }) =>
