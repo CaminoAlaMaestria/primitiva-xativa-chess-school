@@ -18,6 +18,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { AnalysisPanel } from "./AnalysisPanel";
+import { figurine } from "@/lib/figurine";
 import { InteractiveBoard, PgnMarksToolbar, type BoardToolMode } from "./PgnBoard";
 import {
   branchHasUnsavedNodes,
@@ -514,7 +515,7 @@ export function GameViewer({ game }: { game: Game }) {
                   : "hover:bg-secondary/60"
             }`}
           >
-            {n.san}
+            {figurine(n.san)}
             {renderMoveAnnotations(n)}
           </button>{" "}
           {n.comment && (
@@ -607,7 +608,7 @@ export function GameViewer({ game }: { game: Game }) {
                   : "hover:bg-secondary/60"
             }`}
           >
-            {n.san}
+            {figurine(n.san)}
             {renderMoveAnnotations(n)}
           </button>{" "}
         </span>,
@@ -790,8 +791,8 @@ export function GameViewer({ game }: { game: Game }) {
               {curId === tree.rootId
                 ? "Posición inicial"
                 : node.isMainline
-                  ? `Jugada ${getMoveLabel(node, true)}${node.san}${node.nags.join("")}`
-                  : `Variante de análisis · ${getMoveLabel(node, true)}${node.san}${node.nags.join("")}`}
+                  ? `Jugada ${getMoveLabel(node, true)}${figurine(node.san)}${node.nags.join("")}`
+                  : `Variante de análisis · ${getMoveLabel(node, true)}${figurine(node.san)}${node.nags.join("")}`}
             </p>
             {!node.isMainline && (
               <span className="rounded-full border border-primary/60 px-2.5 py-0.5 font-mono text-[11px] text-primary">
@@ -1036,7 +1037,7 @@ export function GameViewer({ game }: { game: Game }) {
                     }`}
                   >
                     {getMoveLabel(c, true)}
-                    {c.san}
+                    {figurine(c.san)}
                     {c.nags.join("")}{" "}
                     <span className="font-sans opacity-75">
                       · {c.isMainline ? "partida" : c.saved ? "análisis" : "borrador"}

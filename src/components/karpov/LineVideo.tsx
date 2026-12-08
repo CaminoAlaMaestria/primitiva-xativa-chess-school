@@ -1,3 +1,4 @@
+import { figurine } from "@/lib/figurine";
 import { useEffect, useMemo, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { MeridaBoard } from "./MeridaBoard";
@@ -38,7 +39,7 @@ export function LineVideo({ game, title, chapter }: { game: PgnGame; title: stri
           </button>
         )}
         <div className="mt-3 min-h-[4.5rem] rounded-md bg-card/90 px-4 py-2 text-center">
-          <p className="font-display text-xs text-primary">{i === 0 ? "Posición inicial" : `${moveLabel(n, true)}${n.san}${n.nags.join("")}`}</p>
+          <p className="font-display text-xs text-primary">{i === 0 ? "Posición inicial" : `${moveLabel(n, true)}${figurine(n.san)}${n.nags.join("")}`}</p>
           <p className="text-base italic leading-snug">{n.comment || (i === 0 ? "Pulsa play para ver la línea principal." : "")}</p>
         </div>
       </div>

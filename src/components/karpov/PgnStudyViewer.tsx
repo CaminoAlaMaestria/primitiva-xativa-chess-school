@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Chess, type Square } from "chess.js";
 import {
   ArrowUpDown,
   ChevronFirst,
@@ -9,6 +10,7 @@ import {
   CloudOff,
   CornerLeftUp,
 } from "lucide-react";
+import { figurine } from "@/lib/figurine";
 import { AnalysisPanel } from "./AnalysisPanel";
 import { InteractiveBoard, PgnMarksToolbar, type BoardToolMode } from "./PgnBoard";
 import {
@@ -25,6 +27,8 @@ import {
 import { moveLabel, type PgnGame, type PgnNode } from "@/lib/pgn";
 
 let activeStudy: string | null = null;
+
+type FreeMove = { san: string; fen: string; from: string; to: string; ply: number };
 
 function EvalGraph({ evals, ply }: { evals: number[]; ply: number }) {
   if (!evals.length) return null;
@@ -87,13 +91,17 @@ export function PgnStudyViewer({
 
   const [cur, setCur] = useState(initialNodeId);
   const [flipped, setFlipped] = useState(false);
-  const [toolMode, setToolMode] = useState<BoardToolMode>("arrow");
+  const [toolMode, setToolMode] = useState<BoardToolMode>("move");
+  const [selected, setSelected] = useState<Square | null>(null);
+  const [free, setFree] = useState<FreeMove[]>([]);
   const [markColor, setMarkColor] = useState<BoardMarkColor>("G");
   const [customMarks, setCustomMarks] = useState<StudyMarksMap>({});
   const [pendingSync, setPendingSync] = useState(false);
 
   useEffect(() => {
     setCur(initialNodeId);
+    setFree([]);
+    setSelected(null);
   }, [game, initialNodeId]);
 
   useEffect(() => {
@@ -140,17 +148,63 @@ export function PgnStudyViewer({
   const nodes = game.nodes;
   const node = nodes[cur]!;
 
-  const go = (id: number | undefined) => id !== undefined && setCur(id);
+  const jump = (id: number) => {
+    setFree([]);
+    setSelected(null);
+    setCur(id);
+  };
+  const go = (id: number | undefined) => id !== undefined && jump(id);
+  const tip = free[free.length - 1];
+  const exploring = free.length > 0;
+  const viewFen = tip?.fen ?? node.fen;
+  const back = () => {
+    setSelected(null);
+    if (exploring) setFree((f) => f.slice(0, -1));
+    else go(node.parent ?? undefined);
+  };
+  const chess = useMemo(() => new Chess(viewFen), [viewFen]);
+  const legalTargets = useMemo(() => {
+    const map = new Map<string, { captured: boolean; promotion: boolean }>();
+    if (!selected) return map;
+    for (const mv of chess.moves({ square: selected, verbose: true })) {
+      map.set(mv.to, { captured: Boolean(mv.captured), promotion: Boolean(mv.promotion) });
+    }
+    return map;
+  }, [chess, selected]);
+  const handleSquareClick = (name: string) => {
+    if (selected && legalTargets.has(name)) {
+      const from = selected;
+      setSelected(null);
+      const next = new Chess(viewFen);
+      const mv = (() => {
+        try {
+          return next.move({ from, to: name, promotion: "q" });
+        } catch {
+          return null;
+        }
+      })();
+      if (!mv) return;
+      if (!exploring) {
+        const child = node.children.find((id) => nodes[id]?.from === mv.from && nodes[id]?.to === mv.to);
+        if (child !== undefined) return setCur(child);
+      }
+      const ply = (tip?.ply ?? node.ply) + 1;
+      setFree((f) => [...f, { san: mv.san, fen: next.fen(), from: mv.from, to: mv.to, ply }]);
+      return;
+    }
+    const piece = chess.get(name as Square);
+    setSelected(piece && piece.color === chess.turn() && selected !== name ? (name as Square) : null);
+  };
   const toEnd = () => {
     let n = node;
     while (n.children.length) n = nodes[n.children[0]!]!;
-    setCur(n.id);
+    jump(n.id);
   };
   const exitVariation = () => {
     let n = node;
     while (n.parent !== null) {
       const p = nodes[n.parent]!;
-      if (p.children[0] !== n.id) return setCur(p.id);
+      if (p.children[0] !== n.id) return jump(p.id);
       n = p;
     }
   };
@@ -168,8 +222,8 @@ export function PgnStudyViewer({
       if (activeStudy !== scopeKey) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); go(node.children[0]); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(node.parent ?? undefined); }
+      if (e.key === "ArrowRight") { e.preventDefault(); if (!exploring) go(node.children[0]); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); back(); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -276,7 +330,7 @@ export function PgnStudyViewer({
           <span className="text-muted-foreground">{moveLabel(n, force)}</span>
           <button
             type="button"
-            onClick={() => setCur(n.id)}
+            onClick={() => jump(n.id)}
             className={`rounded px-1 ${
               cur === n.id
                 ? "bg-primary text-primary-foreground"
@@ -285,7 +339,7 @@ export function PgnStudyViewer({
                   : "hover:bg-muted"
             }`}
           >
-            {n.san}
+            {figurine(n.san)}
             {nags.join("")}
           </button>{" "}
           {n.comment && (
@@ -326,16 +380,18 @@ export function PgnStudyViewer({
     <div onMouseEnter={() => { activeStudy = scopeKey; }} onFocusCapture={() => { activeStudy = scopeKey; }} className="grid gap-6 lg:grid-cols-[minmax(0,500px)_1fr]">
       <div className="space-y-3">
         <InteractiveBoard
-          fen={node.fen}
+          fen={viewFen}
           flipped={flipped}
-          lastMove={node}
-          arrows={mergedArrows}
-          squares={mergedSquares}
-          toolMode={toolMode === "move" ? "arrow" : toolMode}
+          lastMove={tip ?? node}
+          selected={selected}
+          legalTargets={legalTargets}
+          arrows={exploring ? [] : mergedArrows}
+          squares={exploring ? [] : mergedSquares}
+          toolMode={toolMode}
           markColor={markColor}
-          locked
-          onToggleArrow={handleToggleArrow}
-          onToggleSquare={handleToggleSquare}
+          onSquareClick={handleSquareClick}
+          onToggleArrow={exploring ? undefined : handleToggleArrow}
+          onToggleSquare={exploring ? undefined : handleToggleSquare}
         />
 
         <div className="flex items-center justify-center gap-2">
@@ -343,8 +399,8 @@ export function PgnStudyViewer({
             type="button"
             className={btn}
             aria-label="Inicio"
-            onClick={() => setCur(0)}
-            disabled={cur === 0}
+            onClick={() => jump(0)}
+            disabled={cur === 0 && !exploring}
           >
             <ChevronFirst />
           </button>
@@ -352,8 +408,8 @@ export function PgnStudyViewer({
             type="button"
             className={btn}
             aria-label="Anterior"
-            onClick={() => go(node.parent ?? undefined)}
-            disabled={cur === 0}
+            onClick={back}
+            disabled={cur === 0 && !exploring}
           >
             <ChevronLeft />
           </button>
@@ -362,7 +418,7 @@ export function PgnStudyViewer({
             className={btn}
             aria-label="Siguiente"
             onClick={() => go(node.children[0])}
-            disabled={!node.children.length}
+            disabled={!node.children.length || exploring}
           >
             <ChevronRight />
           </button>
@@ -395,8 +451,11 @@ export function PgnStudyViewer({
         </div>
 
         <PgnMarksToolbar
-          toolMode={toolMode === "move" ? "arrow" : toolMode}
-          onToolModeChange={setToolMode}
+          toolMode={toolMode}
+          onToolModeChange={(m) => {
+            setSelected(null);
+            setToolMode(m);
+          }}
           markColor={markColor}
           onMarkColorChange={setMarkColor}
           hasBoardMarks={Boolean(curCustom.arrows?.length || curCustom.squares?.length)}
@@ -404,7 +463,6 @@ export function PgnStudyViewer({
           activeNags={activeNags}
           canEditNag={node.ply > 0}
           onToggleNag={handleToggleNag}
-          showMoveTool={false}
         />
 
         <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
@@ -431,12 +489,12 @@ export function PgnStudyViewer({
                 <button
                   key={c}
                   type="button"
-                  onClick={() => setCur(c)}
+                  onClick={() => jump(c)}
                   className={`rounded border px-2 py-1 font-mono ${
                     i === 0 ? "border-primary text-primary" : "border-border hover:border-primary"
                   }`}
                 >
-                  {nodes[c]!.san}
+                  {figurine(nodes[c]!.san)}
                   {nodes[c]!.nags.join("")} {i === 0 ? "· principal" : ""}
                 </button>
               ))}
@@ -447,13 +505,38 @@ export function PgnStudyViewer({
       </div>
       <div className="flex flex-col gap-4">
         <div className="print:hidden">
-          <AnalysisPanel fen={node.fen} />
+          <AnalysisPanel fen={viewFen} />
         </div>
+        {exploring && (
+          <div role="status" className="rounded-lg border-2 border-primary bg-card p-4">
+            <p className="font-display text-xs uppercase tracking-widest text-primary">
+              Análisis libre · fuera del estudio
+            </p>
+            <p className="mt-2 font-mono text-base">
+              {free
+                .map(
+                  (m, i) =>
+                    `${m.ply % 2 === 1 ? `${Math.ceil(m.ply / 2)}. ` : i === 0 ? `${m.ply / 2}… ` : ""}${figurine(m.san)}`,
+                )
+                .join(" ")}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setFree([]);
+                setSelected(null);
+              }}
+              className="mt-3 rounded border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-muted"
+            >
+              Volver al estudio
+            </button>
+          </div>
+        )}
         <div className="rounded-lg border border-primary/50 bg-muted p-5">
           <p className="font-display text-xs tracking-widest text-primary">
             {cur === 0
               ? "Posición inicial"
-              : `${moveLabel(node, true)}${node.san}${activeNags.join("")}`}
+              : `${moveLabel(node, true)}${figurine(node.san)}${activeNags.join("")}`}
             {inVariation && (
               <span className="ml-2 rounded bg-primary/20 px-2 py-0.5 text-[10px]">VARIANTE</span>
             )}

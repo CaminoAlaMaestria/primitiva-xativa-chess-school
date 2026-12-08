@@ -109,7 +109,7 @@ describe("Tableros v2: signos PGN, flechas, colores, cronología y orden de fich
     // Juega una alternativa fuera de la solución (3... Cf6 en lugar de 3... a6).
     fireEvent.click(screen.getByRole("button", { name: /Casilla g8/i }));
     fireEvent.click(screen.getByRole("button", { name: /Casilla f6/i }));
-    expect(screen.getByText(/Variante en el hito · 3… Nf6/)).toBeInTheDocument();
+    expect(screen.getByText(/Variante en el hito · 3… ♞f6/)).toBeInTheDocument();
 
     // Guarda la variante en el hito y verifica persistencia al recargar.
     fireEvent.click(screen.getByRole("button", { name: /Guardar variante en el hito/i }));

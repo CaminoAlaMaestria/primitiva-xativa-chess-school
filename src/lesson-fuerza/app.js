@@ -8,6 +8,7 @@ import {
   readPendingLessonMoves,
   saveLessonMovesOfflineFirst,
 } from '@/lib/lesson-marks';
+import { figurine } from '@/lib/figurine';
 import p1 from '@/assets/fuerza/clase-1.jpg.asset.json';
 import p2 from '@/assets/fuerza/clase-2.jpg.asset.json';
 import p3 from '@/assets/fuerza/clase-3.jpg.asset.json';
@@ -570,7 +571,7 @@ function goToPly(ply) {
   for (const m of lineMoves.slice(0, cursor)) game.move({ from: m.uci.slice(0,2), to: m.uci.slice(2,4), promotion: m.uci[4] || 'q' });
   selectedSquare = null; selectedMoves = [];
   const cur = lineMoves[cursor - 1];
-  $('#boardHint').textContent = cur ? `Jugada ${Math.ceil(cursor/2)}: ${cur.san}${cur.nag}` : 'Posición inicial del diagrama.';
+  $('#boardHint').textContent = cur ? `Jugada ${Math.ceil(cursor/2)}: ${figurine(cur.san)}${cur.nag}` : 'Posición inicial del diagrama.';
   renderBoard();
   clearEngineDisplay('La posición ha cambiado. Vuelve a analizar cuando tengas un nuevo plan.');
 }
@@ -663,7 +664,7 @@ function updateMainEngine(force) {
     (ev) => {
       if (!mainEng || mainEngFen !== reqFen) return;
       const score = formatEvalScore(ev);
-      const tail = ev.terminal ? '' : `<span>Mejor línea: ${ev.line.join(' ')} (prof. ${ev.depth})</span>`;
+      const tail = ev.terminal ? '' : `<span>Mejor línea: ${ev.line.map(figurine).join(' ')} (prof. ${ev.depth})</span>`;
       out.innerHTML = `<b class="kv-eng-score">${score}</b>${tail}`;
     },
     (err) => {
@@ -746,7 +747,7 @@ function handleSquare(square) {
         const uci = move.from + move.to + (move.promotion || '');
         if (lineMoves[cursor]?.uci === uci) cursor++;
         else { lineMoves = lineMoves.slice(0, cursor); lineMoves.push({ uci, san: move.san, nag: '' }); cursor++; }
-        $('#boardHint').textContent = `${move.san} jugada. Ahora juegan ${displaySide().toLowerCase()}.`;
+        $('#boardHint').textContent = `${figurine(move.san)} jugada. Ahora juegan ${displaySide().toLowerCase()}.`;
         renderBoard();
         clearEngineDisplay('La posición ha cambiado. Vuelve a analizar cuando tengas un nuevo plan.');
       }
@@ -920,7 +921,7 @@ function renderMoveLog() {
   const cell = (i) => {
     const m = lineMoves[i];
     if (!m) return '';
-    return `<button class="ply ${i + 1 === cursor ? 'current' : ''}" data-ply="${i + 1}">${m.san}${m.nag ? `<em class="nag">${m.nag}</em>` : ''}</button>`;
+    return `<button class="ply ${i + 1 === cursor ? 'current' : ''}" data-ply="${i + 1}">${figurine(m.san)}${m.nag ? `<em class="nag">${m.nag}</em>` : ''}</button>`;
   };
   const pairs = [];
   for (let i = 0; i < lineMoves.length; i += 2) pairs.push(`<li><b>${Math.floor(i / 2) + 1}.</b> ${cell(i)} ${cell(i + 1)}</li>`);
@@ -1105,7 +1106,7 @@ async function replayLine() {
       const move = game.move({ from: uci.slice(0,2), to: uci.slice(2,4), promotion: uci[4] || 'q' });
       if (!move) break;
       lineMoves.push({ uci: move.from + move.to + (move.promotion || ''), san: move.san, nag: '' }); cursor = lineMoves.length;
-      $('#boardHint').textContent = `Secuencia: ${move.san}`;
+      $('#boardHint').textContent = `Secuencia: ${figurine(move.san)}`;
       renderBoard();
       await sleep(780);
     } catch (error) {
@@ -1623,6 +1624,13 @@ function sectionMoves(p) {
   } catch { /* línea no válida */ }
   return out;
 }
+function sectionLine(group, p) {
+  const st = sectionState[group];
+  const base = sectionMoves(p);
+  const alt = st.alt;
+  if (!alt || alt.key !== st.key || !alt.moves.length) return base;
+  return base.slice(0, alt.at).concat(alt.moves);
+}
 function renderSectionViewer(group) {
   const host = $(group === 'partida' ? '#famousViewer' : '#exerciseViewer');
   if (!host) return;
@@ -1631,7 +1639,8 @@ function renderSectionViewer(group) {
   const st = sectionState[group];
   if (!st.key || !positions[st.key]) { st.key = entries[0][0]; st.ply = 0; }
   const p = positions[st.key];
-  const moves = sectionMoves(p);
+  const moves = sectionLine(group, p);
+  const altOn = Boolean(st.alt && st.alt.key === st.key && st.alt.moves.length);
   st.ply = Math.max(0, Math.min(st.ply, moves.length));
   const fen = st.ply ? moves[st.ply - 1].fen : p.fen;
   const last = st.ply ? moves[st.ply - 1] : null;
@@ -1653,8 +1662,9 @@ function renderSectionViewer(group) {
     const idx = i + (blackFirst ? 1 : 0);
     if (idx % 2 === 0) notation += `<span class="kv-no">${startNo + idx / 2}.</span>`;
     else if (i === 0) notation += `<span class="kv-no">${startNo}...</span>`;
-    notation += `<button class="kv-mv ${i + 1 === st.ply ? 'on' : ''}" data-ply="${i + 1}">${m.san}</button>`;
+    notation += `<button class="kv-mv ${i + 1 === st.ply ? 'on' : ''} ${altOn && i >= st.alt.at ? 'alt' : ''}" data-ply="${i + 1}">${figurine(m.san)}</button>`;
   });
+  if (altOn) notation += `<button class="kv-back" data-back>↩ Volver a ${group === 'partida' ? 'la partida' : 'la solución'}</button>`;
   const solved = group !== 'ejercicio' || !moves.length || st.solved[st.key];
   if (!solved) notation = `<em>${st.msg || 'Haz la primera jugada en el tablero para ver las jugadas.'}</em>`;
   const label = group === 'partida' ? 'Idea clave' : 'Solución';
@@ -1669,7 +1679,7 @@ function renderSectionViewer(group) {
         <div class="kv-marks-host"></div>
       </div>
       <div class="kv-right">
-        <div class="kv-comment"><span>${last ? `Jugada ${Math.ceil((st.ply + (blackFirst ? 1 : 0)) / 2)}. ${last.san}` : (group === 'partida' ? 'Partida famosa' : 'Ejercicio ' + st.key)}</span><p>${p.question || p.note || ''}</p></div>
+        <div class="kv-comment"><span>${last ? `Jugada ${startNo - 1 + Math.ceil((st.ply + (blackFirst ? 1 : 0)) / 2)}. ${figurine(last.san)}` : (group === 'partida' ? 'Partida famosa' : 'Ejercicio ' + st.key)}</span><p>${p.question || p.note || ''}</p></div>
         <details class="kv-sol"><summary>${label}</summary><p>${p.solution || ''}</p></details>
         <div class="kv-notation">${notation || '<em>Sin jugadas: analiza la posición en el tablero.</em>'}</div>
         <div class="kv-engine"><div class="kv-engine-head"><span>Módulo de análisis local (Stockfish 19)</span><button class="kv-eng-toggle ${st.eng ? 'on' : ''}" data-eng>${st.eng ? 'Activado' : 'Desactivado'}</button></div><div class="kv-eng-out">${st.eng ? 'Analizando localmente sin conexión…' : 'Motor apagado.'}</div></div>
@@ -1679,7 +1689,7 @@ function renderSectionViewer(group) {
   const redrawSection = () => renderSectionViewer(group);
   boardMarks.decorateBoard(host.querySelector('.kv-board'), secMarkKey, Boolean(st.flip), redrawSection);
   boardMarks.renderToolbar(host.querySelector('.kv-marks-host'), secMarkKey, redrawSection);
-  host.querySelectorAll('.kv-tab').forEach(b => b.addEventListener('click', () => { stopSectionPlay(group); st.key = b.dataset.key; st.ply = 0; st.pick = null; st.msg = ''; renderSectionViewer(group); }));
+  host.querySelectorAll('.kv-tab').forEach(b => b.addEventListener('click', () => { stopSectionPlay(group); st.key = b.dataset.key; st.ply = 0; st.pick = null; st.msg = ''; st.alt = null; renderSectionViewer(group); }));
   host.querySelectorAll('.kv-mv').forEach(b => b.addEventListener('click', () => { stopSectionPlay(group); st.ply = Number(b.dataset.ply); renderSectionViewer(group); }));
   if (!solved) host.querySelectorAll('.kv-sq').forEach(d => d.addEventListener('click', () => {
     if (st.ply !== 0) { st.ply = 0; }
@@ -1691,6 +1701,28 @@ function renderSectionViewer(group) {
     else { st.pick = null; st.msg = 'No es la jugada. ¡Inténtalo de nuevo!'; }
     renderSectionViewer(group);
   }));
+  else host.querySelectorAll('.kv-sq').forEach(d => d.addEventListener('click', () => {
+    const name = d.dataset.sq;
+    const pc = g.get(name);
+    const own = Boolean(pc && pc.color === g.turn());
+    if (!st.pick || st.pick === name) { st.pick = own && st.pick !== name ? name : null; renderSectionViewer(group); return; }
+    const next = new Chess(fen);
+    let mv = null;
+    try { mv = next.move({ from: st.pick, to: name, promotion: 'q' }); } catch { mv = null; }
+    if (!mv) { st.pick = own ? name : null; renderSectionViewer(group); return; }
+    stopSectionPlay(group);
+    st.pick = null;
+    const expected = moves[st.ply];
+    if (!expected || expected.from !== mv.from || expected.to !== mv.to) {
+      const rec = { san: mv.san, from: mv.from, to: mv.to, fen: next.fen() };
+      st.alt = altOn && st.ply >= st.alt.at
+        ? { key: st.key, at: st.alt.at, moves: st.alt.moves.slice(0, st.ply - st.alt.at).concat(rec) }
+        : { key: st.key, at: st.ply, moves: [rec] };
+    }
+    st.ply++;
+    renderSectionViewer(group);
+  }));
+  host.querySelector('[data-back]')?.addEventListener('click', () => { stopSectionPlay(group); st.ply = Math.min(st.ply, st.alt.at); st.alt = null; st.pick = null; renderSectionViewer(group); });
   host.querySelector('[data-flip]').addEventListener('click', () => { st.flip = !st.flip; renderSectionViewer(group); });
   host.querySelector('[data-eng]').addEventListener('click', () => { st.eng = !st.eng; renderSectionViewer(group); });
   if (sectionEngCancel[group]) { sectionEngCancel[group](); sectionEngCancel[group] = null; }
@@ -1703,7 +1735,7 @@ function renderSectionViewer(group) {
       (ev) => {
         if (!out || !out.isConnected) return;
         const score = formatEvalScore(ev);
-        const tail = ev.terminal ? '' : `<span>Mejor línea: ${ev.line.join(' ')} (prof. ${ev.depth})</span>`;
+        const tail = ev.terminal ? '' : `<span>Mejor línea: ${ev.line.map(figurine).join(' ')} (prof. ${ev.depth})</span>`;
         out.innerHTML = `<b class="kv-eng-score">${score}</b>${tail}`;
       },
       (err) => {
@@ -1714,7 +1746,7 @@ function renderSectionViewer(group) {
   host.querySelector(".kv-open")?.addEventListener("click", () => loadPosition(st.key, true));
   host.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => {
     const a = b.dataset.nav;
-    if (a === 'play') { if (st.timer) stopSectionPlay(group); else { if (st.ply >= moves.length) st.ply = 0; st.timer = setInterval(() => { if (st.ply >= sectionMoves(positions[st.key]).length) return stopSectionPlay(group); st.ply++; renderSectionViewer(group); }, 900); } return; }
+    if (a === 'play') { if (st.timer) stopSectionPlay(group); else { if (st.ply >= moves.length) st.ply = 0; st.timer = setInterval(() => { if (st.ply >= sectionLine(group, positions[st.key]).length) return stopSectionPlay(group); st.ply++; renderSectionViewer(group); }, 900); } return; }
     stopSectionPlay(group);
     st.ply = a === 'first' ? 0 : a === 'last' ? moves.length : a === 'prev' ? st.ply - 1 : st.ply + 1;
     renderSectionViewer(group);

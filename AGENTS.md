@@ -39,3 +39,5 @@ use the editor.
 - The study viewer accepts an initial node ID, defaulting to the root, so solved exercises open at their continuation without changing other lessons.
 - Keyboard navigation targets the study most recently hovered or focused, so multiple study boards on a lesson do not advance together.
 - Opening-study video pointers are included in the worker precache and media caching supports ranges, so complete videos download at worker installation rather than depending on partial playback.
+- Every displayed SAN move goes through `figurine()` in src/lib/figurine.ts; stored and compared SAN stays plain English, so PGN matching and saved variants are unaffected.
+- Mouse moves on study and section boards follow the PGN when they match it and otherwise open a temporary free-analysis line that is never saved; this keeps the supplied studies intact.

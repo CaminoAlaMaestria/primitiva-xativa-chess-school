@@ -117,7 +117,7 @@ describe("GameViewer con jugadas de análisis y variantes guardadas", () => {
 
     expect(screen.getByRole("dialog", { name: /Elegir pieza de promoción/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Caballo/i }));
-    expect(screen.getByText(/Variante de análisis · 5\. exd8=N/)).toBeInTheDocument();
+    expect(screen.getByText(/Variante de análisis · 5\. exd8=♞/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Girar tablero" }));
     const buttons = screen.getAllByRole("button", { name: /^Casilla /i });

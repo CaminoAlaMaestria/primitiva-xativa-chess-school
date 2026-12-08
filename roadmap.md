@@ -7,3 +7,6 @@
 - [x] Verificar navegación, ejercicios y reproducción en ordenador y móvil; el servicio sin conexión no se activa en la vista previa.
 # Clases avanzadas
 - [x] Nivel 3 · Alteración del equilibrio (diagramas A44–A58, 6 ejercicios, 3 partidas), comprobado en pantalla.
+# Tableros
+- [x] Mover piezas con el ratón en todos los tableros de todas las fichas (con el botón «Mover» visible).
+- [x] Mostrar figuritas (caballo, alfil, torre, dama, rey) en el texto de las jugadas de todas las fichas; peones y enroques igual.

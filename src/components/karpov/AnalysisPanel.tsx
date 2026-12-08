@@ -1,3 +1,4 @@
+import { figurine } from "@/lib/figurine";
 import { useEffect, useState } from "react";
 import { Cpu, Gauge } from "lucide-react";
 import {
@@ -113,7 +114,7 @@ export function AnalysisPanel({
               ) : (
                 <p>
                   Mejor línea:{" "}
-                  <span className="font-mono text-foreground">{ev.line.join(" ")}</span>
+                  <span className="font-mono text-foreground">{ev.line.map(figurine).join(" ")}</span>
                 </p>
               )}
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">

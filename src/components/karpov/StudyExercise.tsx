@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Chess, type Square } from 'chess.js';
 import { ArrowUpDown, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { figurine } from '@/lib/figurine';
 import { InteractiveBoard } from './PgnBoard';
 import { PgnStudyViewer } from './PgnStudyViewer';
 import type { StudyExercise } from '@/data/abierta';
@@ -39,7 +40,7 @@ export function StudyExerciseBoard({ exercise }: { exercise: StudyExercise }) {
   return <div className="space-y-5">
     <h3 className="font-display text-xl font-bold">Ejercicio {exercise.id}</h3>
     {solved ? <>
-      <p role="status" className="text-lg font-semibold text-primary">¡Correcto! {solution.san}</p>
+      <p role="status" className="text-lg font-semibold text-primary">¡Correcto! {figurine(solution.san)}</p>
       <PgnStudyViewer game={exercise.game} studyId={`abierta-exercise-${exercise.id}`} initialNodeId={exercise.solutionId} />
     </> : <div className="grid gap-6 lg:grid-cols-[minmax(0,500px)_1fr]">
       <div>

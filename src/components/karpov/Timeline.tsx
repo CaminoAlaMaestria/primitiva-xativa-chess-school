@@ -22,6 +22,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { AnalysisPanel } from "./AnalysisPanel";
+import { figurine } from "@/lib/figurine";
 import { InteractiveBoard, PgnMarksToolbar, type BoardToolMode } from "./PgnBoard";
 import {
   branchHasUnsavedNodes,
@@ -762,7 +763,7 @@ export function PuzzleBoard({
                   : "hover:bg-secondary/60"
             }`}
           >
-            {n.san}
+            {figurine(n.san)}
             {n.nags.join("")}
             {(n.arrows.length > 0 || n.squares.length > 0) && (
               <span className="ml-0.5 text-[10px] text-primary">◆</span>
@@ -831,7 +832,7 @@ export function PuzzleBoard({
                   : "hover:bg-secondary/60"
             }`}
           >
-            {n.san}
+            {figurine(n.san)}
             {n.nags.join("")}
             {(n.arrows.length > 0 || n.squares.length > 0) && (
               <span className="ml-0.5 text-[10px] text-primary">◆</span>
@@ -993,7 +994,7 @@ export function PuzzleBoard({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-display text-xs tracking-widest text-primary">
               {canExplore && !node.isMainline
-                ? `Variante en el hito · ${getMoveLabel(node, true)}${node.san}${node.nags.join("")}`
+                ? `Variante en el hito · ${getMoveLabel(node, true)}${figurine(node.san)}${node.nags.join("")}`
                 : "El acertijo del hito"}
             </p>
             {!solved && (
