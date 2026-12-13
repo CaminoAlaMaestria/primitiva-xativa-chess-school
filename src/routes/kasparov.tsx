@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { revealBoard } from "@/lib/reveal-board";
 import { BackToPanel } from "@/components/aula/Section";
 import { useState } from "react";
 import songAsset from "@/assets/el-ogro-tortura-mental.m4a.asset.json";
@@ -209,7 +210,7 @@ function Kasparov() {
             {GAMES.map((x, i) => (
               <button
                 key={x.title}
-                onClick={() => setG(i)}
+                onClick={(e) => { setG(i); revealBoard(e.currentTarget); }}
                 className={`rounded-md border px-4 py-2 text-left ${g === i ? "border-primary bg-primary text-primary-foreground" : "border-border bg-muted hover:border-primary"}`}
               >
                 <div className="font-display text-sm font-bold">{x.title}</div>

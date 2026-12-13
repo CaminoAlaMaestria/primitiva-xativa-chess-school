@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { revealBoard } from "@/lib/reveal-board";
 import { useMemo, useState } from "react";
 import { BookOpen, Clapperboard, Cpu, Crown, Dumbbell, History, Lightbulb, Sparkles, Check } from "lucide-react";
 import { ARCANGEL_PGN } from "@/data/arcangel-pgn";
@@ -55,7 +56,7 @@ function Tabs({ value, onChange }: { value: number; onChange: (i: number) => voi
   return (
     <div className="mb-5 flex flex-wrap gap-2">
       {LABELS.map((l, i) => (
-        <button key={i} onClick={() => onChange(i)} className={`rounded-md border px-4 py-2 text-left font-display text-sm font-bold ${value === i ? "border-primary bg-primary text-primary-foreground" : "border-border bg-muted hover:border-primary"}`}>
+        <button key={i} onClick={(e) => { onChange(i); revealBoard(e.currentTarget); }} className={`rounded-md border px-4 py-2 text-left font-display text-sm font-bold ${value === i ? "border-primary bg-primary text-primary-foreground" : "border-border bg-muted hover:border-primary"}`}>
           {l.title}
         </button>
       ))}
@@ -71,7 +72,7 @@ function Exercises() {
     <div>
       <div className="mb-4 flex flex-wrap gap-2">
         {EXERCISES.map((e, k) => (
-          <button key={k} onClick={() => setI(k)} className={`flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm ${i === k ? "border-primary bg-primary text-primary-foreground" : "border-border bg-muted hover:border-primary"}`}>
+          <button key={k} onClick={(e) => { setI(k); revealBoard(e.currentTarget); }} className={`flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm ${i === k ? "border-primary bg-primary text-primary-foreground" : "border-border bg-muted hover:border-primary"}`}>
             {done.has(k) && <Check className="h-3.5 w-3.5" />}
             {e.year}. {e.title}
           </button>
@@ -86,7 +87,7 @@ function Exercises() {
         onSolved={() => setDone((d) => new Set(d).add(i))}
       />
       {done.has(i) && i < EXERCISES.length - 1 && (
-        <button onClick={() => setI(i + 1)} className="mt-4 rounded-md bg-primary px-4 py-2 font-display text-sm text-primary-foreground">Siguiente ejercicio →</button>
+        <button onClick={(e) => { setI(i + 1); revealBoard(e.currentTarget); }} className="mt-4 rounded-md bg-primary px-4 py-2 font-display text-sm text-primary-foreground">Siguiente ejercicio →</button>
       )}
     </div>
   );

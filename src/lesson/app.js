@@ -9,6 +9,7 @@ import {
   saveLessonMovesOfflineFirst,
 } from '@/lib/lesson-marks';
 import { figurine } from '@/lib/figurine';
+import { revealBoard } from '@/lib/reveal-board';
 import bakedPositions from './baked-positions.json';
 import { parseStoredObject, sanitizeBoardStyle, sanitizePositions, sanitizeTexts } from './storage.js';
 
@@ -1038,7 +1039,7 @@ function renderDiagramList() {
     <button class="diagram-button ${key === activePosition ? 'active' : ''}" data-position="${key}">
       ${key}<small>pág. ${position.page + 8}</small>
     </button>`).join('');
-  $$('.diagram-button').forEach(button => button.addEventListener('click', () => loadPosition(button.dataset.position)));
+  $$('.diagram-button').forEach(button => button.addEventListener('click', () => loadPosition(button.dataset.position, true)));
 }
 
 function renderExtraSections() {
@@ -1091,7 +1092,7 @@ function loadPosition(key, scrollToBoard = false) {
   renderExtraSections();
   updatePositionEditorUI();
   clearEngineDisplay('Posición cargada. Formula un plan y después consulta el motor.');
-  if (scrollToBoard) $('.board-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (scrollToBoard) revealBoard($('.board-panel'));
 }
 
 function resetBoard() {
@@ -1728,7 +1729,7 @@ function renderSectionViewer(group) {
   const redrawSection = () => renderSectionViewer(group);
   boardMarks.decorateBoard(host.querySelector('.kv-board'), secMarkKey, Boolean(st.flip), redrawSection);
   boardMarks.renderToolbar(host.querySelector('.kv-marks-host'), secMarkKey, redrawSection);
-  host.querySelectorAll('.kv-tab').forEach(b => b.addEventListener('click', () => { stopSectionPlay(group); st.key = b.dataset.key; st.ply = 0; st.pick = null; st.msg = ''; st.alt = null; renderSectionViewer(group); }));
+  host.querySelectorAll('.kv-tab').forEach(b => b.addEventListener('click', () => { stopSectionPlay(group); st.key = b.dataset.key; st.ply = 0; st.pick = null; st.msg = ''; st.alt = null; renderSectionViewer(group); revealBoard(host); }));
   host.querySelectorAll('.kv-mv').forEach(b => b.addEventListener('click', () => { stopSectionPlay(group); st.ply = Number(b.dataset.ply); renderSectionViewer(group); }));
   if (!solved) host.querySelectorAll('.kv-sq').forEach(d => d.addEventListener('click', () => {
     if (st.ply !== 0) { st.ply = 0; }

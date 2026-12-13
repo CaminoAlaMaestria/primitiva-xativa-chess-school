@@ -120,7 +120,7 @@ export function InteractiveBoard({
   };
 
   return (
-    <div className="relative rounded-lg bg-wood p-3 shadow-2xl">
+    <div data-board="" className="relative rounded-lg bg-wood p-3 shadow-2xl">
       <div
         className="relative grid grid-cols-8 overflow-hidden rounded-sm border border-border select-none"
         onContextMenu={(e) => {

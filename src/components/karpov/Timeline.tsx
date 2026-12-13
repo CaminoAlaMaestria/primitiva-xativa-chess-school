@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { revealBoard } from "@/lib/reveal-board";
 import { Chess, type Square } from "chess.js";
 import {
   ArrowUpDown,
@@ -1373,7 +1374,7 @@ export function Timeline({
   const milestoneScope = `timeline:${slugifyScope(scopePrefix ?? player)}:${slugifyScope(m.year)}`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,300px)_1fr]">
+    <div data-reveal-scope="" className="grid gap-6 lg:grid-cols-[minmax(0,300px)_1fr]">
       <ol className="relative space-y-1 border-l-2 border-primary/30 pl-4">
         {list.map((x, i) => {
           const isLocked = i >= unlocked;
@@ -1384,7 +1385,7 @@ export function Timeline({
               <button
                 type="button"
                 disabled={isLocked}
-                onClick={() => setActive(i)}
+                onClick={(e) => { setActive(i); revealBoard(e.currentTarget); }}
                 className={`relative w-full rounded-lg border px-4 py-3 text-left transition-colors ${
                   isActive
                     ? "border-primary bg-primary/15"
@@ -1423,7 +1424,7 @@ export function Timeline({
         })}
       </ol>
 
-      <div>
+      <div data-reveal-fallback="">
         <div className="mb-4 rounded-lg bg-muted p-4">
           <div className="flex items-baseline gap-3">
             <span className="font-display text-3xl font-black text-primary">{m.year}</span>
@@ -1446,7 +1447,7 @@ export function Timeline({
         {solvedSet.has(active) && active + 1 < list.length && (
           <button
             type="button"
-            onClick={() => setActive(active + 1)}
+            onClick={(e) => { setActive(active + 1); revealBoard(e.currentTarget); }}
             className="mt-4 flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-display font-bold text-primary-foreground hover:opacity-90"
           >
             Siguiente hito: {list[active + 1]!.year} <ArrowRight className="h-4 w-4" />

@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { BookOpen, Clapperboard, Cpu, Crown, Dumbbell, History, Lightbulb } from 'lucide-react';
 import { BackToPanel } from '@/components/aula/Section';
 import { Button } from '@/components/ui/button';
+import { revealBoard } from '@/lib/reveal-board';
 import { PgnStudyViewer } from '@/components/karpov/PgnStudyViewer';
 import { StudyExerciseBoard } from '@/components/karpov/StudyExercise';
 import { ABIERTA_EXERCISES, ABIERTA_FAMOUS, ABIERTA_STUDY } from '@/data/abierta';
@@ -88,13 +89,13 @@ function AbiertaPage() {
       </StudySection>
       <StudySection number={3} title="Ejercicios del estudio">
         <div className="mb-6 flex flex-wrap gap-2" aria-label="Ejercicios">
-          {ABIERTA_EXERCISES.map((ex, i) => <Button key={ex.id} variant={exercise === i ? 'default' : 'outline'} aria-pressed={exercise === i} onClick={() => setExercise(i)}><Dumbbell />Ejercicio {ex.id}</Button>)}
+          {ABIERTA_EXERCISES.map((ex, i) => <Button key={ex.id} variant={exercise === i ? 'default' : 'outline'} aria-pressed={exercise === i} onClick={(e) => { setExercise(i); revealBoard(e.currentTarget); }}><Dumbbell />Ejercicio {ex.id}</Button>)}
         </div>
         {current && <StudyExerciseBoard key={current.id} exercise={current} />}
       </StudySection>
       <StudySection number={4} title="Partidas famosas · Victorias de las blancas">
         <div className="mb-5 flex flex-wrap gap-2" aria-label="Partidas famosas">
-          {ABIERTA_FAMOUS.map((entry, i) => <Button key={entry.title} variant={famous === i ? 'default' : 'outline'} aria-pressed={famous === i} onClick={() => setFamous(i)}><Crown />{entry.title}</Button>)}
+          {ABIERTA_FAMOUS.map((entry, i) => <Button key={entry.title} variant={famous === i ? 'default' : 'outline'} aria-pressed={famous === i} onClick={(e) => { setFamous(i); revealBoard(e.currentTarget); }}><Crown />{entry.title}</Button>)}
         </div>
         {famousGame && <>
           <h3 className="font-display text-xl font-bold text-primary">{famousGame.title}</h3>
