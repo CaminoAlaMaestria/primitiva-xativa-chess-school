@@ -13,7 +13,9 @@ import p1 from '@/assets/equilibrio/pagina-1.jpg.asset.json';
 import p2 from '@/assets/equilibrio/pagina-2.jpg.asset.json';
 import p3 from '@/assets/equilibrio/pagina-3.jpg.asset.json';
 import p4 from '@/assets/equilibrio/pagina-4.jpg.asset.json';
-const SOURCE_PAGES = [p1.url, p2.url, p3.url, p4.url];
+import p5 from '@/assets/equilibrio/ejercicios.png.asset.json';
+const SOURCE_PAGES = [p1.url, p2.url, p3.url, p4.url, p5.url];
+const SOURCE_TITLES = { 5: 'Ejercicios 4 · Página 8' };
 import bakedPositions from './baked-positions.json';
 import { parseStoredObject, sanitizeBoardStyle, sanitizePositions, sanitizeTexts } from '@/lesson/storage.js';
 
@@ -381,6 +383,96 @@ const positions = {
    "e7d6",
    "c6a8"
   ]
+ },
+ "A59": {
+  "page": 0,
+  "fen": "r1bqk1nr/pppnbppp/3p4/8/2BNP3/8/PPP2PPP/RNBQK2R w KQkq - 1 6",
+  "line": [
+   "c4f7",
+   "e8f7",
+   "d4e6",
+   "d8e8",
+   "e6c7",
+   "e8f8",
+   "d1h5",
+   "g7g6",
+   "h5d5",
+   "f7f6",
+   "c1g5",
+   "f6g7",
+   "c7e6"
+  ],
+  "note": "Esta posición se produce en la Defensa Philidor, después de 1.e4 e5 2.Cf3 d6 3.Ac4 Ae7 4.d4 exd4 5.Cxd4 Cd7? ¿Por qué se considera esta jugada un error, y cómo se refuta?",
+  "group": "ejercicio",
+  "set": "hoja",
+  "title": "Un desarrollo que debilita",
+  "subtitle": "Defensa Philidor · tras 5...Cd7?",
+  "question": "Esta posición se produce en la Defensa Philidor, después de 1.e4 e5 2.Cf3 d6 3.Ac4 Ae7 4.d4 exd4 5.Cxd4 Cd7? ¿Por qué se considera esta jugada un error, y cómo se refuta?",
+  "solution": "5...Cd7 es un error porque debilita la casilla e6 (ciega la diagonal del alfil), permitiendo la combinación <b>6.Axf7+!</b> Rxf7 7.Ce6 De8 8.Cxc7 Df8 9.Dh5+ g6 10.Dd5+ Rf6 11.Ag5+ Rg7 12.Ce6+ (1-0). Lo correcto es 5...Cf6."
+ },
+ "A60": {
+  "page": 0,
+  "fen": "r1b1kb1r/1p4pp/p2ppn2/8/2qNP3/2N1B3/PPP3PP/R2Q1RK1 w kq - 0 13",
+  "line": [
+   "f1f6",
+   "g7f6",
+   "d1h5",
+   "e8d8",
+   "h5f7",
+   "f8e7",
+   "d4f5",
+   "h8e8",
+   "e3b6",
+   "d8d7",
+   "a1d1"
+  ],
+  "note": "Aquí tenemos una posición de la Defensa Siciliana, en la que el rey negro sigue en el centro y sus alfiles aún no están desarrollados. Demasiados factores negativos para que queden impunes. ¿Cómo deben jugar las blancas?",
+  "group": "ejercicio",
+  "set": "hoja",
+  "title": "El rey en el centro",
+  "subtitle": "Defensa Siciliana · juegan blancas",
+  "question": "Aquí tenemos una posición de la Defensa Siciliana, en la que el rey negro sigue en el centro y sus alfiles aún no están desarrollados. Demasiados factores negativos para que queden impunes. ¿Cómo deben jugar las blancas?",
+  "solution": "<b>13.Txf6!</b> gxf6 14.Dh5+ Rd8 15.Df7 Ae7 16.Cf5! (1-0). Si 16...Te8 17.Ab6+ Rd7 18.Td1, con ataque decisivo."
+ },
+ "A61": {
+  "page": 0,
+  "fen": "r1bq1rk1/pp3ppp/4pb2/1PPp1n2/3P4/P1QBBN2/5PPP/1R3RK1 b - - 0 16",
+  "line": [
+   "f5e3",
+   "f2e3",
+   "c8d7"
+  ],
+  "note": "Las negras quisieron crear aquí un contrapeso a las acciones blancas en el flanco de dama, jugando 16...g5? y las blancas consiguieron ventaja. En lugar de ello, ¿cómo podrían haber igualado, sin alterar el equilibrio de la posición?",
+  "group": "ejercicio",
+  "set": "hoja",
+  "title": "Sin alterar el equilibrio",
+  "subtitle": "Juegan negras · en lugar de 16...g5?",
+  "question": "Las negras quisieron crear aquí un contrapeso a las acciones blancas en el flanco de dama, jugando 16...g5? y las blancas consiguieron ventaja. En lugar de ello, ¿cómo podrían haber igualado, sin alterar el equilibrio de la posición?",
+  "solution": "La maniobra correcta era <b>16...Cxe3!</b> (asegurándose la pareja de alfiles) 17.fxe3 Ad7."
+ },
+ "A62": {
+  "page": 0,
+  "fen": "r2q1rk1/2p2p1p/ppn1bbp1/7R/3P4/P1PB1N1P/5PP1/2BQR1K1 w - - 0 18",
+  "line": [
+   "f3g5",
+   "f6g5",
+   "c1g5",
+   "d8d5",
+   "d3e4",
+   "d5b3",
+   "d1d2",
+   "f7f6",
+   "e4c6",
+   "g6h5",
+   "g5h6"
+  ],
+  "note": "Con 17...g6 las negras creían haber neutralizado el ataque de la torre sobre h7. Sin embargo, la ofensiva era correcta. ¿De qué forma prosiguen su ataque las piezas blancas?",
+  "group": "ejercicio",
+  "set": "hoja",
+  "title": "El ataque era correcto",
+  "subtitle": "Gipslis – Rothflus, 1996 · juegan blancas",
+  "question": "Con 17...g6 las negras creían haber neutralizado el ataque de la torre sobre h7. Sin embargo, la ofensiva era correcta. ¿De qué forma prosiguen su ataque las piezas blancas?",
+  "solution": "Con <b>18.Cg5!!</b> Axg5 (si 18...gxh5, 19.Dxh5 Te8 20.Txe6! Axg5 21.Dxh7+ Rf8 22.Dh8#) 19.Axg5 (1-0). Si 19...Dd5, 20.Ae4 Db3 21.Dd2! f6 22.Axc6 gxh5 23.Ah6, con ventaja decisiva. Gipslis – Rothflus (1996)."
  },
  "E1": {
   "page": 0,
@@ -1415,7 +1507,7 @@ document.addEventListener('fullscreenchange', () => {
 
 function setSourcePage(next) {
   sourcePage = ((next - 1 + SOURCE_PAGES.length) % SOURCE_PAGES.length) + 1;
-  $('#sourceTitle').textContent = `Página ${sourcePage + 12}`;
+  $('#sourceTitle').textContent = SOURCE_TITLES[sourcePage] || `Página ${sourcePage + 12}`;
   $('#sourceImage').src = SOURCE_PAGES[sourcePage - 1];
   $('#sourceCounter').textContent = `${sourcePage} / ${SOURCE_PAGES.length}`;
 }
@@ -1806,8 +1898,14 @@ function renderSectionViewer(group) {
   const solved = group !== 'ejercicio' || !moves.length || st.solved[st.key];
   if (!solved) notation = `<em>${st.msg || 'Haz la primera jugada en el tablero para ver las jugadas.'}</em>`;
   const label = group === 'partida' ? 'Idea clave' : 'Solución';
+  const tabRow = (list) => `<div class="kv-tabs">${list.map(([k, x]) => `<button class="kv-tab ${k === st.key ? 'on' : ''}" data-key="${k}"><b>${x.title}</b><small>${x.subtitle || k}</small></button>`).join('')}</div>`;
+  const sheet = entries.filter(([, x]) => x.set === 'hoja');
+  const review = entries.filter(([, x]) => x.set !== 'hoja');
+  const tabsHtml = group === 'ejercicio' && sheet.length && review.length
+    ? `<h3 class="kv-group-title">Ejercicios</h3>${tabRow(sheet)}<h3 class="kv-group-title">Ejercicios repaso</h3>${tabRow(review)}`
+    : tabRow(entries);
   host.innerHTML = `
-    <div class="kv-tabs">${entries.map(([k, x]) => `<button class="kv-tab ${k === st.key ? 'on' : ''}" data-key="${k}"><b>${x.title}</b><small>${x.subtitle || k}</small></button>`).join('')}</div>
+    ${tabsHtml}
     <div class="kv-grid">
       <div class="kv-left">
         <div class="kv-board">${sq}</div>

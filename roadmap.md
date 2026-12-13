@@ -10,3 +10,4 @@
 # Tableros
 - [x] Mover piezas con el ratón en todos los tableros de todas las fichas (con el botón «Mover» visible).
 - [x] Mostrar figuritas (caballo, alfil, torre, dama, rey) en el texto de las jugadas de todas las fichas; peones y enroques igual.
+- [x] Nivel 3: ejercicios de la hoja (A59–A62) añadidos; los seis anteriores quedan como «Ejercicios repaso».
