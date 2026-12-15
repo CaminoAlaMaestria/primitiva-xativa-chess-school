@@ -25,3 +25,14 @@ describe("Clases avanzadas · niveles", () => {
     expect(router.matchRoutes("/fuerza-de-las-piezas").at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
+
+describe("Clases iniciación · niveles", () => {
+  it("lists El tablero y los peones as Nivel 1 with its own page", async () => {
+    const { FICHAS: INICIACION } = await import("@/routes/clases-iniciacion");
+    expect(INICIACION[0]?.title).toBe("Nivel 1 · El tablero y los peones");
+    expect(INICIACION[0]?.to).toBe("/el-tablero-y-los-peones");
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/clases-iniciacion").at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(router.matchRoutes("/el-tablero-y-los-peones").at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+});

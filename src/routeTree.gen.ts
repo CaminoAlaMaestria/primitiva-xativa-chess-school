@@ -15,6 +15,8 @@ import { Route as AperturaEspanolaRouteImport } from './routes/apertura-espanola
 import { Route as ArcangelRouteImport } from './routes/arcangel'
 import { Route as CampeonesRouteImport } from './routes/campeones'
 import { Route as ClasesAvanzadasRouteImport } from './routes/clases-avanzadas'
+import { Route as ClasesIniciacionRouteImport } from './routes/clases-iniciacion'
+import { Route as ElTableroYLosPeonesRouteImport } from './routes/el-tablero-y-los-peones'
 import { Route as EspanolaAbiertaRouteImport } from './routes/espanola-abierta'
 import { Route as FuerzaDeLasPiezasRouteImport } from './routes/fuerza-de-las-piezas'
 import { Route as KarpovRouteImport } from './routes/karpov'
@@ -51,6 +53,16 @@ const ClasesAvanzadasRoute = ClasesAvanzadasRouteImport.update({
   path: '/clases-avanzadas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClasesIniciacionRoute = ClasesIniciacionRouteImport.update({
+  id: '/clases-iniciacion',
+  path: '/clases-iniciacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElTableroYLosPeonesRoute = ElTableroYLosPeonesRouteImport.update({
+  id: '/el-tablero-y-los-peones',
+  path: '/el-tablero-y-los-peones',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EspanolaAbiertaRoute = EspanolaAbiertaRouteImport.update({
   id: '/espanola-abierta',
   path: '/espanola-abierta',
@@ -84,6 +96,8 @@ export interface FileRoutesByFullPath {
   '/arcangel': typeof ArcangelRoute
   '/campeones': typeof CampeonesRoute
   '/clases-avanzadas': typeof ClasesAvanzadasRoute
+  '/clases-iniciacion': typeof ClasesIniciacionRoute
+  '/el-tablero-y-los-peones': typeof ElTableroYLosPeonesRoute
   '/espanola-abierta': typeof EspanolaAbiertaRoute
   '/fuerza-de-las-piezas': typeof FuerzaDeLasPiezasRoute
   '/karpov': typeof KarpovRoute
@@ -97,6 +111,8 @@ export interface FileRoutesByTo {
   '/arcangel': typeof ArcangelRoute
   '/campeones': typeof CampeonesRoute
   '/clases-avanzadas': typeof ClasesAvanzadasRoute
+  '/clases-iniciacion': typeof ClasesIniciacionRoute
+  '/el-tablero-y-los-peones': typeof ElTableroYLosPeonesRoute
   '/espanola-abierta': typeof EspanolaAbiertaRoute
   '/fuerza-de-las-piezas': typeof FuerzaDeLasPiezasRoute
   '/karpov': typeof KarpovRoute
@@ -111,6 +127,8 @@ export interface FileRoutesById {
   '/arcangel': typeof ArcangelRoute
   '/campeones': typeof CampeonesRoute
   '/clases-avanzadas': typeof ClasesAvanzadasRoute
+  '/clases-iniciacion': typeof ClasesIniciacionRoute
+  '/el-tablero-y-los-peones': typeof ElTableroYLosPeonesRoute
   '/espanola-abierta': typeof EspanolaAbiertaRoute
   '/fuerza-de-las-piezas': typeof FuerzaDeLasPiezasRoute
   '/karpov': typeof KarpovRoute
@@ -126,6 +144,8 @@ export interface FileRouteTypes {
     | '/arcangel'
     | '/campeones'
     | '/clases-avanzadas'
+    | '/clases-iniciacion'
+    | '/el-tablero-y-los-peones'
     | '/espanola-abierta'
     | '/fuerza-de-las-piezas'
     | '/karpov'
@@ -139,6 +159,8 @@ export interface FileRouteTypes {
     | '/arcangel'
     | '/campeones'
     | '/clases-avanzadas'
+    | '/clases-iniciacion'
+    | '/el-tablero-y-los-peones'
     | '/espanola-abierta'
     | '/fuerza-de-las-piezas'
     | '/karpov'
@@ -152,6 +174,8 @@ export interface FileRouteTypes {
     | '/arcangel'
     | '/campeones'
     | '/clases-avanzadas'
+    | '/clases-iniciacion'
+    | '/el-tablero-y-los-peones'
     | '/espanola-abierta'
     | '/fuerza-de-las-piezas'
     | '/karpov'
@@ -166,6 +190,8 @@ export interface RootRouteChildren {
   ArcangelRoute: typeof ArcangelRoute
   CampeonesRoute: typeof CampeonesRoute
   ClasesAvanzadasRoute: typeof ClasesAvanzadasRoute
+  ClasesIniciacionRoute: typeof ClasesIniciacionRoute
+  ElTableroYLosPeonesRoute: typeof ElTableroYLosPeonesRoute
   EspanolaAbiertaRoute: typeof EspanolaAbiertaRoute
   FuerzaDeLasPiezasRoute: typeof FuerzaDeLasPiezasRoute
   KarpovRoute: typeof KarpovRoute
@@ -217,6 +243,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClasesAvanzadasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clases-iniciacion': {
+      id: '/clases-iniciacion'
+      path: '/clases-iniciacion'
+      fullPath: '/clases-iniciacion'
+      preLoaderRoute: typeof ClasesIniciacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/el-tablero-y-los-peones': {
+      id: '/el-tablero-y-los-peones'
+      path: '/el-tablero-y-los-peones'
+      fullPath: '/el-tablero-y-los-peones'
+      preLoaderRoute: typeof ElTableroYLosPeonesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/espanola-abierta': {
       id: '/espanola-abierta'
       path: '/espanola-abierta'
@@ -262,6 +302,8 @@ const rootRouteChildren: RootRouteChildren = {
   ArcangelRoute: ArcangelRoute,
   CampeonesRoute: CampeonesRoute,
   ClasesAvanzadasRoute: ClasesAvanzadasRoute,
+  ClasesIniciacionRoute: ClasesIniciacionRoute,
+  ElTableroYLosPeonesRoute: ElTableroYLosPeonesRoute,
   EspanolaAbiertaRoute: EspanolaAbiertaRoute,
   FuerzaDeLasPiezasRoute: FuerzaDeLasPiezasRoute,
   KarpovRoute: KarpovRoute,

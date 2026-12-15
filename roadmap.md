@@ -13,3 +13,5 @@
 - [x] Nivel 3: ejercicios de la hoja (A59–A62) añadidos; los seis anteriores quedan como «Ejercicios repaso».
 # Navegación
 - [x] Al pulsar un diagrama, ejercicio, partida o hito, la pantalla va directamente al tablero en todas las fichas (comprobado en tamaño móvil).
+# Clases iniciación
+- [x] Nueva ventana «Clases iniciación» con el Nivel 1 · El tablero y los peones (diagramas B1–B11, 8 ejercicios, 5 páginas), comprobado en pantalla.

@@ -42,3 +42,4 @@ use the editor.
 - Every displayed SAN move goes through `figurine()` in src/lib/figurine.ts; stored and compared SAN stays plain English, so PGN matching and saved variants are unaffected.
 - Mouse moves on study and section boards follow the PGN when they match it and otherwise open a temporary free-analysis line that is never saved; this keeps the supplied studies intact.
 - Every control that switches the position shown on a board (diagram, exercise, game or milestone selector) calls `revealBoard()` from src/lib/reveal-board.ts; on phones the board sits below the selector, so it must scroll into view by itself.
+- Beginner sheets (src/lesson-tablero) load FENs with chess.js `skipValidation` and keep cloud-safe internal keys (one letter + digits) with a `label` for the printed name; diagrams without kings or named like B1a would otherwise fail validation and the diagram_positions key policy.

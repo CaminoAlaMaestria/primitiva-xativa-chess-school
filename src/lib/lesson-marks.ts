@@ -60,7 +60,11 @@ export class LessonMarksController {
   private arrowOrigin: string | null = null;
   private hydrated = false;
 
-  constructor(lessonSlug: string) {
+  /** Marcas de serie de un diagrama (flechas del material); se muestran mientras nadie las cambie. */
+  private readonly presets: (() => MarksBucket) | undefined;
+
+  constructor(lessonSlug: string, presets?: () => MarksBucket) {
+    this.presets = presets;
     this.scopeKey = `lesson-marks:${lessonSlug}`;
     this.storageKey = `chess-school:lesson-board-marks:${lessonSlug}`;
   }
@@ -146,7 +150,7 @@ export class LessonMarksController {
   }
 
   getMarks(mapKey: string): { arrows: ArrowMark[]; squares: SquareMark[] } {
-    return this.buckets[mapKey] ?? { arrows: [], squares: [] };
+    return this.buckets[mapKey] ?? this.presets?.()[mapKey] ?? { arrows: [], squares: [] };
   }
 
   toggleArrow(mapKey: string, arrow: ArrowMark): void {

@@ -429,3 +429,10 @@ body:not(.teacher-ok) #openSourceBtn, body:not(.teacher-ok) #openTextEditorBtn {
 .pgn-color-dot.active { transform: scale(1.15); box-shadow: 0 0 0 2px #92c4b7; }
 .pgn-clear-btn { margin-left: auto; }
 
+
+/* Rótulos de los diagramas de iniciación: zonas del tablero, nombres de casilla y carteles. */
+.square.zone-gold { box-shadow: inset 0 0 0 999px rgba(255, 202, 58, .5); }
+.square.zone-teal { box-shadow: inset 0 0 0 999px rgba(7, 29, 47, .3); }
+.sq-name { position: relative; z-index: 1; color: var(--navy); font-weight: 800; font-size: clamp(9px, 1.9vw, 19px); pointer-events: none; }
+.board-caption { position: absolute; z-index: 3; display: grid; place-items: center; pointer-events: none; }
+.board-caption b { background: var(--navy); color: #fff; padding: .25em .7em; border-radius: 6px; font-size: clamp(11px, 2.1vw, 20px); line-height: 1.15; text-align: center; }
