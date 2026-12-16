@@ -35,4 +35,12 @@ describe("Clases iniciación · niveles", () => {
     expect(router.matchRoutes("/clases-iniciacion").at(-1)?.routeId).not.toBe(rootRouteId);
     expect(router.matchRoutes("/el-tablero-y-los-peones").at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("lists El rey y la dama as Nivel 2, below Nivel 1, with its own page", async () => {
+    const { FICHAS: INICIACION } = await import("@/routes/clases-iniciacion");
+    expect(INICIACION[1]?.title).toBe("Nivel 2 · El rey y la dama");
+    expect(INICIACION[1]?.to).toBe("/el-rey-y-la-dama");
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/el-rey-y-la-dama").at(-1)?.routeId).not.toBe(rootRouteId);
+  });
 });

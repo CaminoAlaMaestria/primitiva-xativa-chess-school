@@ -15,3 +15,4 @@
 - [x] Al pulsar un diagrama, ejercicio, partida o hito, la pantalla va directamente al tablero en todas las fichas (comprobado en tamaño móvil).
 # Clases iniciación
 - [x] Nueva ventana «Clases iniciación» con el Nivel 1 · El tablero y los peones (diagramas B1–B11, 8 ejercicios, 5 páginas), comprobado en pantalla.
+- [x] Nivel 2 · El rey y la dama (diagramas B12–B23, 8 ejercicios, frases célebres, 5 páginas), comprobado en pantalla.

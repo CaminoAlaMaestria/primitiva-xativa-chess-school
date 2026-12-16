@@ -25,6 +25,11 @@ import tableroPagina2 from './src/assets/tablero/pagina-2.jpg.asset.json';
 import tableroPagina3 from './src/assets/tablero/pagina-3.jpg.asset.json';
 import tableroPagina4 from './src/assets/tablero/pagina-4.jpg.asset.json';
 import tableroEjercicios from './src/assets/tablero/ejercicios.jpg.asset.json';
+import reyDamaPagina5 from './src/assets/rey-dama/pagina-5.jpg.asset.json';
+import reyDamaPagina6 from './src/assets/rey-dama/pagina-6.jpg.asset.json';
+import reyDamaPagina7 from './src/assets/rey-dama/pagina-7.jpg.asset.json';
+import reyDamaPagina8 from './src/assets/rey-dama/pagina-8.jpg.asset.json';
+import reyDamaEjercicios from './src/assets/rey-dama/ejercicios.jpg.asset.json';
 
 const GLOB_PATTERNS = ["**/*.{js,css,svg,png,jpg,jpeg,webp,woff2,wasm,json,webmanifest,mp3,m4a}"];
 
@@ -59,7 +64,7 @@ function offlineServiceWorkerPlugin(): Plugin {
             clientsClaim: true,
             cleanupOutdatedCaches: true,
             navigateFallback: null,
-            additionalManifestEntries: [video19, video20, video21, equilibrioPagina1, equilibrioPagina2, equilibrioPagina3, equilibrioPagina4, equilibrioEjercicios, tableroPagina1, tableroPagina2, tableroPagina3, tableroPagina4, tableroEjercicios].map(asset => ({ url: asset.url, revision: asset.asset_id })),
+            additionalManifestEntries: [video19, video20, video21, equilibrioPagina1, equilibrioPagina2, equilibrioPagina3, equilibrioPagina4, equilibrioEjercicios, tableroPagina1, tableroPagina2, tableroPagina3, tableroPagina4, tableroEjercicios, reyDamaPagina5, reyDamaPagina6, reyDamaPagina7, reyDamaPagina8, reyDamaEjercicios].map(asset => ({ url: asset.url, revision: asset.asset_id })),
             runtimeCaching: [
               {
                 urlPattern: ({ url, sameOrigin }) =>

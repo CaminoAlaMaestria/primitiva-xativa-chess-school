@@ -16,6 +16,7 @@ import { Route as ArcangelRouteImport } from './routes/arcangel'
 import { Route as CampeonesRouteImport } from './routes/campeones'
 import { Route as ClasesAvanzadasRouteImport } from './routes/clases-avanzadas'
 import { Route as ClasesIniciacionRouteImport } from './routes/clases-iniciacion'
+import { Route as ElReyYLaDamaRouteImport } from './routes/el-rey-y-la-dama'
 import { Route as ElTableroYLosPeonesRouteImport } from './routes/el-tablero-y-los-peones'
 import { Route as EspanolaAbiertaRouteImport } from './routes/espanola-abierta'
 import { Route as FuerzaDeLasPiezasRouteImport } from './routes/fuerza-de-las-piezas'
@@ -58,6 +59,11 @@ const ClasesIniciacionRoute = ClasesIniciacionRouteImport.update({
   path: '/clases-iniciacion',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ElReyYLaDamaRoute = ElReyYLaDamaRouteImport.update({
+  id: '/el-rey-y-la-dama',
+  path: '/el-rey-y-la-dama',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ElTableroYLosPeonesRoute = ElTableroYLosPeonesRouteImport.update({
   id: '/el-tablero-y-los-peones',
   path: '/el-tablero-y-los-peones',
@@ -97,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/campeones': typeof CampeonesRoute
   '/clases-avanzadas': typeof ClasesAvanzadasRoute
   '/clases-iniciacion': typeof ClasesIniciacionRoute
+  '/el-rey-y-la-dama': typeof ElReyYLaDamaRoute
   '/el-tablero-y-los-peones': typeof ElTableroYLosPeonesRoute
   '/espanola-abierta': typeof EspanolaAbiertaRoute
   '/fuerza-de-las-piezas': typeof FuerzaDeLasPiezasRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/campeones': typeof CampeonesRoute
   '/clases-avanzadas': typeof ClasesAvanzadasRoute
   '/clases-iniciacion': typeof ClasesIniciacionRoute
+  '/el-rey-y-la-dama': typeof ElReyYLaDamaRoute
   '/el-tablero-y-los-peones': typeof ElTableroYLosPeonesRoute
   '/espanola-abierta': typeof EspanolaAbiertaRoute
   '/fuerza-de-las-piezas': typeof FuerzaDeLasPiezasRoute
@@ -128,6 +136,7 @@ export interface FileRoutesById {
   '/campeones': typeof CampeonesRoute
   '/clases-avanzadas': typeof ClasesAvanzadasRoute
   '/clases-iniciacion': typeof ClasesIniciacionRoute
+  '/el-rey-y-la-dama': typeof ElReyYLaDamaRoute
   '/el-tablero-y-los-peones': typeof ElTableroYLosPeonesRoute
   '/espanola-abierta': typeof EspanolaAbiertaRoute
   '/fuerza-de-las-piezas': typeof FuerzaDeLasPiezasRoute
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
     | '/campeones'
     | '/clases-avanzadas'
     | '/clases-iniciacion'
+    | '/el-rey-y-la-dama'
     | '/el-tablero-y-los-peones'
     | '/espanola-abierta'
     | '/fuerza-de-las-piezas'
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
     | '/campeones'
     | '/clases-avanzadas'
     | '/clases-iniciacion'
+    | '/el-rey-y-la-dama'
     | '/el-tablero-y-los-peones'
     | '/espanola-abierta'
     | '/fuerza-de-las-piezas'
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
     | '/campeones'
     | '/clases-avanzadas'
     | '/clases-iniciacion'
+    | '/el-rey-y-la-dama'
     | '/el-tablero-y-los-peones'
     | '/espanola-abierta'
     | '/fuerza-de-las-piezas'
@@ -191,6 +203,7 @@ export interface RootRouteChildren {
   CampeonesRoute: typeof CampeonesRoute
   ClasesAvanzadasRoute: typeof ClasesAvanzadasRoute
   ClasesIniciacionRoute: typeof ClasesIniciacionRoute
+  ElReyYLaDamaRoute: typeof ElReyYLaDamaRoute
   ElTableroYLosPeonesRoute: typeof ElTableroYLosPeonesRoute
   EspanolaAbiertaRoute: typeof EspanolaAbiertaRoute
   FuerzaDeLasPiezasRoute: typeof FuerzaDeLasPiezasRoute
@@ -250,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClasesIniciacionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/el-rey-y-la-dama': {
+      id: '/el-rey-y-la-dama'
+      path: '/el-rey-y-la-dama'
+      fullPath: '/el-rey-y-la-dama'
+      preLoaderRoute: typeof ElReyYLaDamaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/el-tablero-y-los-peones': {
       id: '/el-tablero-y-los-peones'
       path: '/el-tablero-y-los-peones'
@@ -303,6 +323,7 @@ const rootRouteChildren: RootRouteChildren = {
   CampeonesRoute: CampeonesRoute,
   ClasesAvanzadasRoute: ClasesAvanzadasRoute,
   ClasesIniciacionRoute: ClasesIniciacionRoute,
+  ElReyYLaDamaRoute: ElReyYLaDamaRoute,
   ElTableroYLosPeonesRoute: ElTableroYLosPeonesRoute,
   EspanolaAbiertaRoute: EspanolaAbiertaRoute,
   FuerzaDeLasPiezasRoute: FuerzaDeLasPiezasRoute,
